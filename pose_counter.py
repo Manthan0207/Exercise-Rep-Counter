@@ -7,7 +7,7 @@ mp_drawings = mp.solutions.drawing_utils
 mp_pose = mp.solutions.pose
 
 count = 0
-# stage = None #determine hand position hands up or down
+#stage determines hand position hands up or down
 left_stage = None
 right_stage = None
 
@@ -24,8 +24,7 @@ def calculate_angle(point1 , point2 , point3) :
         degree = 360 - degree
     return degree
 
-# ---------------------------------
-#Video Feed
+
 cap = cv2.VideoCapture(0)
 with mp_pose.Pose(min_detection_confidence = 0.5 , min_tracking_confidence = 0.5) as pose:
     while cap.isOpened() :
@@ -102,18 +101,7 @@ with mp_pose.Pose(min_detection_confidence = 0.5 , min_tracking_confidence = 0.5
 
     cap.release()
     cv2.destroyAllWindows()
-#-------------------------------------
 
-
-
-# ------------------------------
-# print(landmarks[mp_pose.PoseLandmark.LEFT_SHOULDER.value])
-# print(mp_pose.PoseLandmark.LEFT_SHOULDER.value) #returns respective index
-# x: 0.811493695
-# y: 0.931245863
-# z: -0.293180823
-# visibility: 0.996330142
-#-------------------------------
 
 
 
